@@ -14,8 +14,8 @@ The difference is that they are not directly visible in the rendered image,
 and can be more easily managed as objects of their own type.
 
 
-Light
-=====
+General Light Settings
+======================
 
 :doc:`Light settings </render/lights/light_object>` for all renderers.
 

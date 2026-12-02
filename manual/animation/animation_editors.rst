@@ -50,7 +50,7 @@ While dragging it can snap to elements of the editor in which it is dragged.
 - Frames
 - Markers
 - Strips
-- Keys
+- Keyframes
 
 It is only possible to snap to elements that are visible in the editor in which the playhead is dragged.
 For example having "Strips" enabled but dragging in the Graph Editor will do nothing.

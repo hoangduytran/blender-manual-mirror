@@ -21,7 +21,7 @@ Cube
    The orange dot in the center is its :doc:`Origin </scene_layout/object/origin>`,
    which indicates its precise location.
 
-Light
+Light Source
    The set of concentric black circles is a :doc:`light source </render/lights/light_object>`
    illuminating the cube.
 

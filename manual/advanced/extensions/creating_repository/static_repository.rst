@@ -85,7 +85,7 @@ With the exception of the ``repository``, all the other parameters can be extrac
 Those arguments are to be encoded as part of the URL.
 
 Expected format:
-   ``{URL}.zip?repository={repository}&blender_version_min={version_min}&blender_max={version_max_exclusive}&platforms={platform1,platform2}``
+   ``{URL}.zip?repository={repository}&blender_version_min={version_min}&blender_version_max={version_max_exclusive}&platforms={platform1,platform2}``
 
 Example from self-hosted repository:
    ``http://my-site.com/my-addon.zip?repository=.%2Findex.json&blender_version_min=4.2.0&platforms=windows-x64``

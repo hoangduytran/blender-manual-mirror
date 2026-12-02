@@ -166,8 +166,8 @@ Interpolate
    Interpolate the shape of new hairs from existing ones.
 Steps
    Amount of brush steps.
-Keys
-   How many keys to make new particles with.
+:guilabel:`Keys` (Particle Control Points)
+   The number of control points in each newly added particle.
 
 
 Length

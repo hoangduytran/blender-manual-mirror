@@ -4,8 +4,8 @@
 Keymap Customization
 ********************
 
-Keys
-====
+Keyboard Keys
+=============
 
 Available Keys
 --------------

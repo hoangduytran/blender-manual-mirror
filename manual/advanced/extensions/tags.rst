@@ -60,7 +60,7 @@ Themes
 ======
 
 - Dark
-- Light
+- Light (bright color scheme)
 - Colorful
 - Inspired By
 - Print

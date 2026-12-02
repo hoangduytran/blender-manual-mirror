@@ -133,8 +133,8 @@ Force Field
    Show the gizmo to adjust the :doc:`force field </physics/forces/force_fields/introduction>`.
 
 
-Light
-=====
+Light Gizmos
+============
 
 Gizmo settings for :doc:`lights </render/lights/light_object>`.
 

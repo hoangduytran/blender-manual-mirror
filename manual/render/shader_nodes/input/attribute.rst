@@ -85,9 +85,9 @@ Attribute Type
          An alternative method to access the same set of properties is to use driver
          :ref:`Context Properties <bpy.types.DriverVariable.type>`,
          possibly with a :ref:`manually emulated <driver-attribute-node-emulation>` lookup fallback chain.
-   :Light: :guilabel:`EEVEE Only`
-      The attribute name specifies a :ref:`custom property <files-data_blocks-custom-properties>`
-      name from the evaluated *Light*.
+   :Light Attributes: :guilabel:`EEVEE Only`
+      In :guilabel:`Light` mode, the attribute name specifies a
+      :ref:`custom property <files-data_blocks-custom-properties>` name from the evaluated light.
 
       The name or path is looked up first in the object data-block, followed by the light data-block if not found.
 
