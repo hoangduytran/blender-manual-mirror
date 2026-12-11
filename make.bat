@@ -21,6 +21,7 @@ set SOURCEDIR=.\manual
 set BUILDDIR=build
 if "%BF_LANG%" == "" set BF_LANG=en
 set SPHINXOPTS=-j auto -D language=%BF_LANG%
+if not defined LATEXOPTS set "LATEXOPTS=-interaction=nonstopmode -halt-on-error"
 
 REM Check if sphinx-build is available and fallback to Python version if any
 %SPHINXBUILD% 1>NUL 2>NUL
@@ -109,7 +110,7 @@ if "%1" == "livehtml" (
 if "%1" == "latexpdf" (
 	%SPHINXBUILD% -b latex %SPHINXOPTS% %O% "%SOURCEDIR%" "%BUILDDIR%\latex"
 	cd "%BUILDDIR%\latex"
-	make all-pdf
+	make all-pdf "LATEXOPTS=%LATEXOPTS%"
 	cd %~dp0
 	echo To view, run:
 	echo   start "%BUILDDIR%\html\blender_manual.pdf"
