@@ -51,6 +51,7 @@ def setup(app):
     app.add_node(
         refbox,
         html=(visit_refbox_node, depart_refbox_node),
+        epub=(visit_refbox_node, depart_refbox_node),
         latex=(visit_refbox_node, depart_refbox_node),
         text=(visit_refbox_node, depart_refbox_node),
         man=(visit_refbox_node, depart_refbox_node),
