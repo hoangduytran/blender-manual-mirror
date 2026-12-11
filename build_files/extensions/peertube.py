@@ -23,11 +23,12 @@ def css(d):
     return "; ".join(sorted("%s: %s" % kv for kv in d.items()))
 
 
-class peertube(nodes.General, nodes.Element):
+class peertube(nodes.Admonition, nodes.Element):
     pass
 
 
 def visit_peertube_node(self, node):
+    # HTML can display the video inline, so preserve the responsive iframe.
     instance = node["instance"] or self.config.peertube_instance
     aspect = node["aspect"]
     width = node["width"]
@@ -79,7 +80,9 @@ def depart_peertube_node(self, node):
     pass
 
 
-def visit_peertube_node_latex(self, node):
+def visit_peertube_node_admonition(self, node):
+    # Other formats cannot embed PeerTube; reuse the standard See Also
+    # admonition and resolve its link when the builder configuration is known.
     instance = node["instance"] or self.config.peertube_instance
 
     if not instance:
@@ -87,13 +90,14 @@ def visit_peertube_node_latex(self, node):
         raise nodes.SkipNode()
 
     instance = instance.rstrip('/') + '/'
+    for reference in node.findall(nodes.reference):
+        reference["refuri"] = instance + "videos/watch/%s" % node["id"]
+        break
+    self.visit_admonition(node)
 
-    self.body.append(
-        r'\begin{quote}\begin{center}\fbox{\url{' +
-        instance +
-        r'videos/watch/%s}}\end{center}\end{quote}' %
-        node['id'])
-    raise nodes.SkipNode()
+
+def depart_peertube_node_admonition(self, node):
+    self.depart_admonition(node)
 
 
 class PeerTube(Directive):
@@ -120,20 +124,24 @@ class PeerTube(Directive):
             aspect = None
         width = get_size(self.options, "width")
         height = get_size(self.options, "height")
-        return [peertube(id=self.arguments[0], instance=instance, aspect=aspect, width=width, height=height)]
-
-
-def unsupported_visit_peertube(self, node):
-    logger.warning(__("PeerTube: unsupported output format (node skipped)"))
-    raise nodes.SkipNode
+        video = peertube(id=self.arguments[0], instance=instance, aspect=aspect, width=width, height=height)
+        # Keep the fallback output as a regular admonition so all non-HTML
+        # builders use their native admonition rendering.
+        video["classes"] = ["seealso"]
+        video += nodes.title(text=str(__("See also")))
+        paragraph = nodes.paragraph()
+        paragraph += nodes.reference(text=str(__("Watch the video")))
+        video += paragraph
+        return [video]
 
 
 _NODE_VISITORS = {
     'html': (visit_peertube_node, depart_peertube_node),
-    'latex': (visit_peertube_node_latex, depart_peertube_node),
-    'man': (unsupported_visit_peertube, None),
-    'texinfo': (unsupported_visit_peertube, None),
-    'text': (unsupported_visit_peertube, None)
+    'epub': (visit_peertube_node_admonition, depart_peertube_node_admonition),
+    'latex': (visit_peertube_node_admonition, depart_peertube_node_admonition),
+    'man': (visit_peertube_node_admonition, depart_peertube_node_admonition),
+    'texinfo': (visit_peertube_node_admonition, depart_peertube_node_admonition),
+    'text': (visit_peertube_node_admonition, depart_peertube_node_admonition)
 }
 
 
